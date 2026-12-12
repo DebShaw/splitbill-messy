@@ -5,10 +5,11 @@ def _amount_in_paise(value):
     try:
         amount = Decimal(str(value).strip())
     except (InvalidOperation, ValueError):
+        raise ValueError("amount") from None
+    cents = amount * 100
+    if not amount.is_finite() or amount <= 0 or cents != cents.to_integral_value():
         raise ValueError("amount")
-    if not amount.is_finite():
-        raise ValueError("amount")
-    return int(amount * 100)
+    return int(cents)
 
 
 def _rupee_shares(amount_paise, participants):
