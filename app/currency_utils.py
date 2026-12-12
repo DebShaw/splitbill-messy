@@ -1,7 +1,18 @@
+from decimal import Decimal, InvalidOperation
+
+
 def to_float(value):
+    if isinstance(value, bool) or not isinstance(value, (str, int, float, Decimal)):
+        raise ValueError("amount")
     if isinstance(value, str):
         value = value.strip().replace("Rs", "").replace("₹", "")
-    return float(value)
+    try:
+        amount = Decimal(str(value))
+    except InvalidOperation:
+        raise ValueError("amount")
+    if not amount.is_finite():
+        raise ValueError("amount")
+    return float(amount)
 
 
 def round_rupees(value):
